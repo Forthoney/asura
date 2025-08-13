@@ -3,5 +3,6 @@ local
 	$(SML_LIB)/basis/mlton.mlb
 in
 	Assertion/sources.mlb
+	Runner.sig
 	Runner.sml
 end

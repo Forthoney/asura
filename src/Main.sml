@@ -1,7 +1,8 @@
 fun foo () =
-  Assertion.assert false
-fun bar () =
-  Assertion.assert true
+  (Assertion.assert false; Runner.done ())
 
-val (a, _) = Option.valOf (Runner.run foo)
-val _ = print a
+fun bar () =
+  (Assertion.assert true; Runner.done ())
+
+val res = Runner.all [foo, bar]
+val _ = Runner.prettyPrint res
