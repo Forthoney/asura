@@ -1,5 +1,4 @@
-local
-  open General
+local open General
 in
   structure Typed =
   struct
@@ -7,16 +6,14 @@ in
     struct
       val eq = eqPretty Int.toString op=
       fun inRange {hi, lo} v =
-        case Int.compare (v, lo) of
-          LESS =>
+        case (Int.compare (v, lo), Int.compare (v, hi)) of
+          (LESS, _) =>
             raise Assert (Int.toString v ^ " is less than " ^ Int.toString lo)
+        | (_, LESS) => ()
         | _ =>
-            (case Int.compare (v, hi) of
-               LESS => ()
-             | _ =>
-                 raise Assert
-                   (Int.toString v ^ " is greater than or equal to "
-                    ^ Int.toString hi))
+            raise Assert
+              (Int.toString v ^ " is greater than or equal to "
+               ^ Int.toString hi)
     end
 
     structure String =
@@ -35,7 +32,8 @@ in
 
     structure Substring =
     struct
-      fun eq a b = String.eq (Substring.string a, Substring.string b)
+      fun eq a b =
+        String.eq (Substring.string a, Substring.string b)
       fun isEmpty s =
         assert' ("'" ^ Substring.string s ^ "'" ^ "is empty")
       val contains = String.contains o Substring.string
