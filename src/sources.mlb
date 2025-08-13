@@ -2,9 +2,6 @@ local
 	$(SML_LIB)/basis/basis.mlb
 	$(SML_LIB)/basis/mlton.mlb
 in
-	ann
-		"allowOrPats true"
-	in
-		Assert.sml
-	end
+	Assertion/sources.mlb
+	Runner.sml
 end

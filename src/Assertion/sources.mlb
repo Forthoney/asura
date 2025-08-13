@@ -1,0 +1,12 @@
+local
+	$(SML_LIB)/basis/basis.mlb
+	$(SML_LIB)/basis/mlton.mlb
+	General.sml
+	Typed.sml
+in
+	ann
+		"allowOrPats true"
+	in
+		Assertion.sml
+	end
+end

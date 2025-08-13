@@ -1,7 +1,7 @@
 fun foo () =
-  Assert.assert false
+  Assertion.assert false
 fun bar () =
-  Assert.assert true
+  Assertion.assert true
 
-val a = Option.valOf (Assert.run foo)
+val (a, _) = Option.valOf (Runner.run foo)
 val _ = print a
