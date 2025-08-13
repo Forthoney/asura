@@ -1,12 +1,15 @@
 local
 	$(SML_LIB)/basis/basis.mlb
 	$(SML_LIB)/basis/mlton.mlb
+	General.sig
 	General.sml
+	Typed.sig
 	Typed.sml
 in
 	ann
 		"allowOrPats true"
 	in
+		Assertion.sig
 		Assertion.sml
 	end
 end

@@ -1,16 +1,6 @@
-type 'a assertion = 'a -> unit
-
-structure General :>
-sig
-  exception Assert of string
-  val assert': string -> bool assertion
-  val assert: bool assertion
-  val raises: (exn -> bool) -> (unit -> 'a) assertion
-  val eq: (''a * ''a) assertion
-  val eq': ('a * 'a -> bool) -> ('a * 'a) assertion
-  val eqPretty: ('a -> string) -> ('a * 'a -> bool) -> ('a * 'a) assertion
-end =
+structure General :> GENERAL =
 struct
+  type 'a t = 'a -> unit
   exception Assert of string
   fun assert' _ true = ()
     | assert' msg false = raise Assert msg
